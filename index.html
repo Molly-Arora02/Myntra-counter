@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Button</title>
+
+  <style>
+    body{
+      padding-top: 200px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .bag{
+      background-color: rgb(170, 226, 176);
+      border-radius: 6px;
+      border: none;
+      padding: 6px 15px;
+      margin: 6px;
+      cursor: pointer;
+    }
+
+    .wish{
+      padding: 6px 55px;
+      border-radius: 6px;
+      border: 2px solid black;
+      text-transform: uppercase;
+      margin: 6px;
+      cursor: pointer;
+    }
+
+    .bag2{
+      background-color: rgb(170, 226, 176);
+      border-radius: 8px;
+      border: none;
+      padding: 8px 30px;
+      margin: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Cart Button</h1>
+
+  <!-- Add to Bag -->
+  <button class="bag" onclick="
+    cartQuantity = cartQuantity + 1;
+    document.querySelector('#cart-summary').innerText =
+    `Your Bag has ${cartQuantity} items`;
+  ">
+    Add to Bag
+  </button>
+
+  <!-- Move to Wishlist -->
+  <button class="wish" onclick="
+    if(cartQuantity > 0){
+      cartQuantity = cartQuantity - 1;
+    }
+    document.querySelector('#cart-summary').innerText =
+    `Your Bag has ${cartQuantity} items`;
+  ">
+    Move to Wishlist
+  </button>
+
+  <!-- 1+1 Sale Item -->
+  <button class="bag2" onclick="
+    cartQuantity = cartQuantity + 2;
+    document.querySelector('#cart-summary').innerText =
+    `Your Bag has ${cartQuantity} items`;
+  ">
+    Added 1+1 Sale Item
+  </button>
+
+  <h1 id="cart-summary">Your Bag has 0 items</h1>
+
+  <script>
+    let cartQuantity = 0;
+  </script>
+
+</body>
+</html>
